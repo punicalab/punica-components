@@ -68,6 +68,18 @@ describe('punica-button', () => {
     });
   });
 
+  it('draws a neutral outline in the field border colour and a coloured one in its colour', async () => {
+    const el = await fixture(
+      '<div style="--punica-color-border: rgb(1, 2, 3); --punica-color-primary: rgb(4, 5, 6)">' +
+        '<punica-button variant="outlined" color="neutral">A</punica-button>' +
+        '<punica-button variant="outlined" color="primary">B</punica-button></div>'
+    );
+    const [neutral, primary] = el.querySelectorAll('punica-button');
+    const border = (b) => getComputedStyle(b.shadowRoot.querySelector('button')).borderTopColor;
+    expect(border(neutral)).toBe('rgb(1, 2, 3)');
+    expect(border(primary)).toBe('rgb(4, 5, 6)');
+  });
+
   it('is reached by Tab and activated by Enter and Space', async () => {
     const el = await fixture('<punica-button>Save</punica-button>');
     let clicks = 0;

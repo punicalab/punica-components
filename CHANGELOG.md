@@ -1,5 +1,11 @@
 # @punica/components
 
+## 2.8.2
+
+### Patch Changes
+
+- A neutral outlined button, icon button or split button draws its outline in `--punica-color-border`, the line a field is drawn with, instead of the text colour.
+
 ## 2.8.1
 
 ### Patch Changes
