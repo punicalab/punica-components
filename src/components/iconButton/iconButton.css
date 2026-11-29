@@ -37,6 +37,10 @@
   --_accent-strong: var(--punica-color-success-dark);
 }
 
+:host([size='xsmall']) {
+  --punica-icon-button-size: var(--punica-size-xs);
+  --punica-icon-button-icon-size: var(--punica-font-size-sm);
+}
 :host([size='small']) {
   --punica-icon-button-size: var(--punica-size-sm);
   --punica-icon-button-icon-size: var(--punica-font-size);
@@ -73,8 +77,14 @@ button:hover {
   background: color-mix(in srgb, var(--_accent) 10%, transparent);
 }
 
+:host(:not([color])),
+:host([color='neutral']) {
+  /* A neutral outline is the line a field is drawn with, not ink: in the text
+     colour it was the brightest line on a dark canvas. */
+  --_border: var(--punica-color-border);
+}
 :host([variant='outlined']) button {
-  border-color: var(--_accent);
+  border-color: var(--_border, var(--_accent));
 }
 
 :host([variant='filled']) button {

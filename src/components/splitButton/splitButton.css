@@ -32,6 +32,9 @@
 }
 :host([color='neutral']) {
   --_accent: var(--punica-color-text);
+  /* A neutral outline is the line a field is drawn with, not ink: in the text
+     colour it was the brightest line on a dark canvas. */
+  --_border: var(--punica-color-border);
   --_accent-strong: var(--punica-color-text);
 }
 
@@ -105,7 +108,7 @@ button:hover,
 
 :host([variant='outlined']) button {
   background: transparent;
-  border-color: var(--_accent);
+  border-color: var(--_border, var(--_accent));
   color: var(--_accent);
 }
 :host([variant='outlined']) [part='primary'] {
